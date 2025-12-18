@@ -1,0 +1,53 @@
+---
+title: "Discussion and Conclusions"
+---
+## Introduction
+
+This chapter discusses the findings presented in Chapter 4, situates them within the existing literature, and presents conclusions and recommendations.
+
+## Summary of Findings
+
+Briefly summarize the key findings from your study.
+
+## Discussion of Results
+
+### Research Question 1
+
+Interpret your findings for RQ1. How do they relate to existing literature? What do they mean?
+
+### Research Question 2
+
+Interpret your findings for RQ2. Were there any surprises? How do results compare to prior studies?
+
+### Research Question 3
+
+Interpret your findings for RQ3.
+
+## Implications
+
+### Theoretical Implications
+
+Discuss how your findings contribute to theory in your field.
+
+### Practical Implications
+
+Discuss the practical applications of your research. Who can use these findings and how?
+
+## Limitations
+
+Acknowledge the limitations of your study honestly. Consider:
+
+- Methodological limitations
+- Sample limitations
+- Measurement limitations
+- Generalizability
+
+## Recommendations for Future Research
+
+Based on your findings and limitations, what should future researchers explore?
+
+## Conclusions
+
+Provide final conclusions that address your research questions and the significance of your work.
+
+This study investigated [research focus]. The findings indicate that [key conclusions]. These results contribute to [field/discipline] by [specific contribution]. Despite limitations, this research provides [value/insight] that can inform [practice/theory/policy].

@@ -1,0 +1,28 @@
+# Abstract {-}
+
+<!--
+  ABSTRACT (Required)
+
+  The abstract must be included prior to the first chapter.
+  Provide a concise summary of your research:
+  - Problem/purpose
+  - Methods
+  - Key findings
+  - Conclusions/implications
+
+  Typically 150-350 words for a master's thesis.
+-->
+
+This thesis investigates [brief statement of research problem/question]. [Context for why this matters].
+
+Using [methodology/approach], this study [what you did]. Data were collected from [source/participants] and analyzed using [analytical methods].
+
+Results indicate that [key findings]. Specifically, [finding 1], [finding 2], and [finding 3].
+
+These findings suggest that [implications]. This research contributes to the field of [discipline] by [specific contribution]. Future research should explore [recommendations].
+
+**Keywords:** keyword1, keyword2, keyword3, keyword4, keyword5
+
+```{=latex}
+\mainmatter
+```

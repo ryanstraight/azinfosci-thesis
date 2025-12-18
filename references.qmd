@@ -1,0 +1,14 @@
+# References {-}
+
+<!--
+  REFERENCES
+
+  This page will automatically generate your bibliography
+  from citations used throughout the thesis.
+
+  Make sure your references.bib file contains all cited works.
+  Use the citation format: [@citationkey] in your text.
+-->
+
+::: {#refs}
+:::

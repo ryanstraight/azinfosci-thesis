@@ -1,0 +1,42 @@
+# Appendix A: Supplementary Materials {-}
+
+<!--
+  APPENDIX A - SUPPLEMENTARY MATERIALS
+
+  Include supporting materials here, such as:
+  - Survey instruments
+  - Interview protocols
+  - IRB approval documentation
+  - Additional tables or figures
+  - Code or technical documentation
+  - Permissions for copyrighted materials
+
+  Add additional appendix files as needed (appendix-b.qmd, etc.)
+  and register them in _quarto.yml
+-->
+
+## Survey Instrument
+
+[Include your survey questions or instrument here]
+
+## Interview Protocol
+
+[Include interview questions or protocol]
+
+## IRB Approval
+
+[Include IRB approval letter or note the protocol number]
+
+## Additional Tables
+
+```{r}
+#| label: tbl-appendix-a1
+#| tbl-cap: "Additional Analysis Results"
+#| eval: false
+
+# Additional tables that support your results
+```
+
+## Code Repository
+
+The analysis code for this thesis is available at: [GitHub URL or other repository]

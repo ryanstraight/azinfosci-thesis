@@ -1,0 +1,71 @@
+---
+title: "Results"
+---
+
+## Introduction
+
+This chapter presents the findings of the study. Results are organized by [research question / theme / analysis type].
+
+## Descriptive Statistics
+
+Present an overview of your data.
+
+```{r}
+#| label: tbl-descriptives
+#| tbl-cap: "Descriptive Statistics for Key Variables"
+#| eval: false
+
+# Example table
+library(knitr)
+
+descriptives <- data.frame(
+  Variable = c("Variable 1", "Variable 2", "Variable 3"),
+  M = c(3.45, 4.12, 2.89),
+  SD = c(0.82, 0.95, 1.03),
+  N = c(150, 150, 148)
+)
+
+kable(descriptives, digits = 2)
+```
+
+## Research Question 1
+
+Present findings related to your first research question.
+
+### [Analysis/Finding]
+
+Describe specific results with supporting evidence.
+
+```{r}
+#| label: fig-results1
+#| fig-cap: "Results for Research Question 1"
+#| eval: false
+
+library(ggplot2)
+
+# Example visualization
+ggplot(data, aes(x = group, y = outcome)) +
+  geom_boxplot() +
+  labs(x = "Group", y = "Outcome Measure") +
+  theme_minimal()
+```
+
+## Research Question 2
+
+Present findings related to your second research question.
+
+### [Analysis/Finding]
+
+Describe specific results.
+
+## Research Question 3
+
+Present findings related to your third research question.
+
+## Additional Findings
+
+Report any unexpected or additional findings.
+
+## Chapter Summary
+
+Summarize the key results and transition to the discussion chapter.

@@ -1,0 +1,76 @@
+---
+title: "Methods"
+---
+
+## Introduction
+
+This chapter describes the research methodology used in this study. [Brief overview of approach].
+
+## Research Design
+
+Describe and justify your research design (e.g., qualitative, quantitative, mixed methods, experimental, case study).
+
+## Participants/Sample
+
+### Population
+
+Describe the target population for your study.
+
+### Sampling Strategy
+
+Explain how participants were selected or how data sources were identified.
+
+### Sample Size
+
+Report the sample size and provide justification.
+
+### Demographics
+
+If applicable, describe participant demographics.
+
+## Data Collection
+
+### Instruments
+
+Describe the instruments or tools used to collect data (surveys, interview protocols, etc.).
+
+### Procedures
+
+Detail the step-by-step procedures for data collection.
+
+### Timeline
+
+If relevant, describe the timeline for data collection.
+
+## Data Analysis
+
+Describe your analytical approach:
+
+```{r}
+#| label: example-analysis
+#| eval: false
+
+# Example R code for analysis
+library(tidyverse)
+
+data <- read_csv("data/raw/dataset.csv")
+
+results <- data |>
+  group_by(category) |>
+  summarize(
+    mean = mean(value, na.rm = TRUE),
+    sd = sd(value, na.rm = TRUE)
+  )
+```
+
+## Ethical Considerations
+
+Describe how ethical issues were addressed, including IRB approval if applicable.
+
+## Validity and Reliability
+
+Discuss measures taken to ensure the quality of your research.
+
+## Chapter Summary
+
+Summarize the methodological approach and transition to results.

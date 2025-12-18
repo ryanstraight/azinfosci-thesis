@@ -1,0 +1,121 @@
+project:
+  type: book
+  output-dir: _output
+
+profile:
+  group:
+    - [pdf, html]
+  default: pdf
+
+book:
+  title: "Your Thesis Title"
+  author:
+    - name: "Your Name"
+  chapters:
+    - index.qmd
+    - dedication.qmd
+    - toc.qmd
+    - abstract.qmd
+    - 01-introduction.qmd
+    - 02-literature-review.qmd
+    - 03-methods.qmd
+    - 04-results.qmd
+    - 05-discussion.qmd
+    - appendix-a.qmd
+    - references.qmd
+
+thesis:
+  degree: "Master of Science"
+  field: "Information"
+  department: "College of Information Science"
+  university: "The University of Arizona"
+  year: 2025
+  chair: "Committee Chair Name"
+  members:
+    - "Committee Member 1"
+    - "Committee Member 2"
+
+bibliography: references.bib
+csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
+
+format:
+  pdf:
+    documentclass: report
+    papersize: letter
+    geometry:
+      - margin=1in
+    fontfamily: times
+    fontsize: 12pt
+    linestretch: 2
+    toc: false
+    lof: false
+    lot: false
+    number-sections: true
+    titlepage: false
+    title-block-style: none
+    colorlinks: true
+    linkcolor: black
+    urlcolor: blue
+    citecolor: black
+    include-in-header:
+      - text: |
+          \usepackage{pdfpages}
+          \usepackage{setspace}
+          \usepackage{tocloft}
+          \usepackage{titlesec}
+          \usepackage{fancyhdr}
+          \usepackage{etoolbox}
+          \pagestyle{fancy}
+          \fancyhf{}
+          \fancyfoot[C]{\thepage}
+          \renewcommand{\headrulewidth}{0pt}
+          \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+          \titleformat{\chapter}[display]
+            {\normalfont\Large\bfseries\centering}
+            {\MakeUppercase{\chaptertitlename}\ \thechapter}
+            {0pt}
+            {\Large\MakeUppercase}
+          \titlespacing*{\chapter}{0pt}{-30pt}{20pt}
+          \titleformat{name=\chapter,numberless}[display]
+            {\normalfont\Large\bfseries\centering}
+            {}
+            {0pt}
+            {\Large\MakeUppercase}
+          % These get overridden by Quarto's AtBeginDocument, so we use a later hook
+          \AddToHook{begindocument/end}{%
+            \renewcommand{\contentsname}{\hfill TABLE OF CONTENTS \hfill}%
+            \renewcommand{\listfigurename}{\hfill LIST OF FIGURES \hfill}%
+            \renewcommand{\listtablename}{\hfill LIST OF TABLES \hfill}%
+          }
+          % Center and style TOC/LOF/LOT titles like chapter headings
+          \renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+          \renewcommand{\cftaftertoctitle}{\hfill}
+          \renewcommand{\cftloftitlefont}{\hfill\Large\bfseries}
+          \renewcommand{\cftafterloftitle}{\hfill}
+          \renewcommand{\cftlottitlefont}{\hfill\Large\bfseries}
+          \renewcommand{\cftafterlottitle}{\hfill}
+          \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+          \newcommand{\frontmatter}{\pagenumbering{roman}\setcounter{page}{1}}
+          \newcommand{\mainmatter}{\clearpage\pagenumbering{arabic}\setcounter{page}{1}}
+          \renewcommand{\maketitle}{}
+    include-before-body:
+      - before-body.tex
+
+  docx:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    reference-doc: reference.docx
+
+  html:
+    theme:
+      - cosmo
+      - infosci-thesis.scss
+    toc: true
+    toc-depth: 3
+    number-sections: true
+
+execute:
+  echo: false
+  warning: false
+  message: false

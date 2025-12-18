@@ -1,0 +1,12 @@
+# {- .unlisted}
+
+```{=latex}
+% The empty heading above prevents Quarto from creating a numbered chapter
+% Now we just output the LaTeX TOC which has its own heading
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+```

@@ -1,0 +1,12 @@
+book:
+  chapters:
+    - index.qmd
+    - dedication.qmd
+    - abstract.qmd
+    - 01-introduction.qmd
+    - 02-literature-review.qmd
+    - 03-methods.qmd
+    - 04-results.qmd
+    - 05-discussion.qmd
+    - appendix-a.qmd
+    - references.qmd

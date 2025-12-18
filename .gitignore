@@ -1,0 +1,31 @@
+# Quarto cache
+/.quarto/
+**/*.quarto_ipynb
+*_files/
+*_cache/
+
+# Rendered output (users should not commit their thesis output)
+_output/
+_book/
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+
+# Generated tex files (but not template files like before-body.tex)
+Your-Thesis-Title.tex
+
+# R artifacts
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS files
+.DS_Store
+Thumbs.db

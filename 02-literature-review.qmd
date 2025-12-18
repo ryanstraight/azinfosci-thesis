@@ -1,0 +1,51 @@
+---
+title: "Literature Review"
+---
+
+## Introduction
+
+This chapter reviews the existing literature relevant to [your topic]. The review is organized around [key themes/concepts].
+
+## Theoretical Framework
+
+Describe the theoretical foundation for your research. What theories or frameworks guide your study?
+
+### [Theory/Framework Name]
+
+Explain the theory and its relevance to your research.
+
+## [Theme 1]
+
+Review literature related to your first major theme.
+
+### [Subtopic 1.1]
+
+Discuss specific studies and findings [@example2024].
+
+### [Subtopic 1.2]
+
+Continue reviewing relevant literature.
+
+## [Theme 2]
+
+Review literature related to your second major theme.
+
+### [Subtopic 2.1]
+
+Discuss specific studies and findings.
+
+### [Subtopic 2.2]
+
+Continue reviewing relevant literature.
+
+## [Theme 3]
+
+Review literature related to your third major theme.
+
+## Synthesis and Gap Analysis
+
+Synthesize the literature reviewed. What are the key takeaways? Where are the gaps that your research addresses?
+
+## Chapter Summary
+
+Summarize the main points from the literature review and transition to your methodology.

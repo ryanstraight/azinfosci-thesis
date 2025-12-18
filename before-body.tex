@@ -1,0 +1,74 @@
+\frontmatter
+
+% === TITLE PAGE ===
+\thispagestyle{empty}
+\begin{singlespace}
+\begin{center}
+
+\vspace*{0.75in}
+
+YOUR THESIS TITLE
+
+\vspace{0.35in}
+
+by
+
+\vspace{0.35in}
+
+Your Name
+
+\vspace{0.35in}
+
+\rule{2.5in}{0.4pt}
+
+Copyright \copyright\ Your Name 2025
+
+\vspace{\fill}
+
+A Thesis Submitted to the Faculty of the
+
+\vspace{0.25in}
+
+DEPARTMENT OF [YOUR DEPARTMENT]
+
+\vspace{0.25in}
+
+In Partial Fulfillment of the Requirements
+
+For the Degree of
+
+\vspace{0.25in}
+
+MASTER OF SCIENCE
+
+\vspace{0.25in}
+
+In the Graduate College
+
+\vspace{0.25in}
+
+THE UNIVERSITY OF ARIZONA
+
+\vspace{0.35in}
+
+2025
+
+\end{center}
+\end{singlespace}
+\newpage
+
+% === APPROVAL PAGE ===
+\IfFileExists{signed-approval.pdf}{%
+  \includepdf[pages=-]{signed-approval.pdf}%
+}{%
+  \thispagestyle{empty}
+  \begin{center}
+  \vspace*{3in}
+  \textit{(Insert signed approval page here)}
+
+  \vspace{0.5in}
+
+  \small See \texttt{signed-approval.pdf} instructions in approval.qmd
+  \end{center}
+  \newpage
+}

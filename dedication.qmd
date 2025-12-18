@@ -1,0 +1,24 @@
+# Dedication {-}
+
+<!--
+  DEDICATION (Optional)
+
+  A brief dedication to someone meaningful.
+  Typically kept short and centered on the page.
+
+  Delete this file and remove from _quarto.yml if not needed.
+-->
+
+```{=latex}
+\thispagestyle{empty}
+\vspace*{2in}
+\begin{center}
+\textit{To my [family member/mentor/etc.], \\
+for their endless support and encouragement.}
+\end{center}
+\newpage
+```
+
+::: {.content-visible when-format="html"}
+*To my [family member/mentor/etc.], for their endless support and encouragement.*
+:::

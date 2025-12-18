@@ -1,0 +1,21 @@
+# Acknowledgements {-}
+
+::: {.content-visible when-format="html"}
+
+**{{< meta book.author >}}**
+
+{{< meta thesis.degree >}} in {{< meta thesis.field >}} | {{< meta thesis.department >}} | {{< meta thesis.university >}}, {{< meta thesis.year >}}
+
+---
+
+:::
+
+I would like to express my sincere gratitude to my thesis advisor, [Advisor Name], for their guidance, patience, and support throughout this research project. Their expertise and encouragement were invaluable.
+
+I am also grateful to my committee members, [Member Names], for their insightful feedback and constructive suggestions that helped shape this work.
+
+Special thanks to [colleagues, lab members, department staff] for their assistance with [specific help provided].
+
+Finally, I would like to thank my [family/friends/partner] for their unwavering support and encouragement during my graduate studies.
+
+This research was supported by [funding source, if applicable].
