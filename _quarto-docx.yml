@@ -1,0 +1,22 @@
+project:
+  output-dir: _output/docx
+
+book:
+  chapters:
+    - index.qmd
+    - dedication.qmd
+    - abstract.qmd
+    - 01-introduction.qmd
+    - 02-literature-review.qmd
+    - 03-methods.qmd
+    - 04-results.qmd
+    - 05-discussion.qmd
+    - appendix-a.qmd
+    - references.qmd
+
+format:
+  docx:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    reference-doc: _resources/docx-reference-template.docx

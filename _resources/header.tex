@@ -1,0 +1,59 @@
+% UA Graduate College Thesis Header Configuration
+% Required packages
+\usepackage{pdfpages}
+\usepackage{setspace}
+\usepackage{tocloft}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+
+% Draft watermark toggle - set by YAML metadata via pandoc variable
+\newtoggle{isdraft}
+\togglefalse{isdraft}
+
+% Page numbering - centered footer, no header line
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% Chapter heading format - centered, uppercase
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {0pt}
+  {\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-30pt}{20pt}
+
+% Unnumbered chapter heading format
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\Large\bfseries\centering}
+  {}
+  {0pt}
+  {\Large\MakeUppercase}
+
+% Override Quarto's AtBeginDocument definitions for TOC/LOF/LOT titles
+\AddToHook{begindocument/end}{%
+  \renewcommand{\contentsname}{\hfill TABLE OF CONTENTS \hfill}%
+  \renewcommand{\listfigurename}{\hfill LIST OF FIGURES \hfill}%
+  \renewcommand{\listtablename}{\hfill LIST OF TABLES \hfill}%
+}
+
+% Center and style TOC/LOF/LOT titles like chapter headings
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+% Add dot leaders to chapter entries in TOC
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+
+% Front matter (roman numerals) and main matter (arabic numerals)
+\newcommand{\frontmatter}{\pagenumbering{roman}\setcounter{page}{1}}
+\newcommand{\mainmatter}{\clearpage\pagenumbering{arabic}\setcounter{page}{1}}
+
+% Suppress default title page generation
+\renewcommand{\maketitle}{}

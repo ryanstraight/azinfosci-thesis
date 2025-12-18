@@ -7,6 +7,8 @@
 # Rendered output (users should not commit their thesis output)
 _output/
 _book/
+*.pdf
+*.docx
 
 # LaTeX auxiliary files
 *.aux
@@ -29,3 +31,14 @@ Your-Thesis-Title.tex
 # OS files
 .DS_Store
 Thumbs.db
+
+# Large data files (add specific files as needed)
+# data/raw/*.csv
+# data/raw/*.xlsx
+# data/raw/*.sav
+# data/raw/*.dta
+
+# Sensitive data (uncomment or add patterns as needed)
+# **/pii_*
+# **/confidential_*
+# **/*_sensitive.*

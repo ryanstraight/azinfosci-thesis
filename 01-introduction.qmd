@@ -1,47 +1,100 @@
----
-title: "Introduction"
----
+# Introduction {#sec-introduction}
 
 ## Background
 
 Introduce your research topic and provide context for the reader. What is the broad area of study? Why is it important?
 
+::: {.callout-note}
+## Quarto Feature: Callouts
+This is a **note callout**. Use callouts to highlight important information, tips, warnings, or cautions. Quarto supports `note`, `tip`, `warning`, `caution`, and `important` callout types.
+:::
+
+This thesis examines [your topic], a critical issue in the field of information science. As @example2024 noted, understanding this phenomenon requires both theoretical grounding and empirical investigation.[^1]
+
+[^1]: This is a footnote demonstrating how to add additional context without disrupting the main text flow.
+
 ## Problem Statement
 
-Clearly articulate the problem or gap in knowledge that your research addresses. What specific issue motivates this study?
+Clearly articulate the problem or gap in knowledge that your research addresses.
+
+::: {.callout-warning}
+## Common Pitfall
+Avoid making your problem statement too broad. Focus on a specific, addressable gap in the literature that your research can meaningfully contribute to.
+:::
 
 ## Purpose of the Study
 
 State the purpose of your research. What do you aim to accomplish?
 
+::: {.callout-tip}
+## Writing Tip
+Your purpose statement should directly connect to your problem statement and preview your research questions. Use clear, active language.
+:::
+
 ## Research Questions
 
 Present your research questions or hypotheses:
 
-1. Research Question 1
-2. Research Question 2
-3. Research Question 3
+1. **RQ1**: What is the relationship between [Variable A] and [Variable B]?
+2. **RQ2**: How do [participants] perceive [phenomenon]?
+3. **RQ3**: To what extent does [intervention] affect [outcome]?
+
+::: {.callout-important}
+## Alignment is Key
+Ensure your research questions align with your methodology (see @sec-methods) and can be answered with your data collection approach.
+:::
 
 ## Significance of the Study
 
-Explain why this research matters. Who will benefit from this work? What contributions does it make to the field?
+Explain why this research matters. Who will benefit from this work?
+
+This study contributes to:
+
+- **Theory**: Extends [theoretical framework] to new contexts
+- **Practice**: Provides actionable recommendations for [practitioners]
+- **Policy**: Informs decisions regarding [policy area]
 
 ## Scope and Limitations
 
-Define the boundaries of your study. What is included and excluded? What limitations should readers be aware of?
+Define the boundaries of your study. What is included and excluded?
+
+| Aspect | Included | Excluded |
+|--------|----------|----------|
+| Population | Graduate students at R1 universities | Undergraduate students |
+| Timeframe | Fall 2024 semester | Other semesters |
+| Geography | Southwestern United States | Other regions |
+
+: Scope of the study {#tbl-scope}
 
 ## Definition of Key Terms
 
 Define important terms and concepts used throughout the thesis:
 
-**Term 1**
-: Definition of term 1.
+Information Literacy
+: The ability to recognize when information is needed and to locate, evaluate, and use effectively the needed information [@ala2015].
 
-**Term 2**
-: Definition of term 2.
+Data Science
+: An interdisciplinary field that uses scientific methods, processes, algorithms, and systems to extract knowledge from structured and unstructured data.
+
+Human-Computer Interaction (HCI)
+: The study of how people interact with computers and the design of technologies that facilitate human-computer interaction.
 
 ## Organization of the Thesis
 
-Provide a roadmap for the reader. Briefly describe what each chapter contains.
+Provide a roadmap for the reader. This section demonstrates different cross-reference formats:
 
-Chapter 2 reviews the relevant literature on [topic]. Chapter 3 describes the methodology used in this study. Chapter 4 presents the results of [analysis]. Chapter 5 discusses the findings and their implications, along with recommendations for future research.
+::: {.callout-note}
+## Quarto Feature: Cross-Reference Formats
+
+| Syntax | Renders As | Use Case |
+|--------|------------|----------|
+| `@sec-methods` | @sec-methods | Automatic chapter number |
+| `[Methods](#sec-methods)` | [Methods](#sec-methods) | Custom text with link |
+:::
+
+- @sec-literature reviews the relevant literature on [topic] and establishes the theoretical framework
+- @sec-methods describes the research methodology, including participants, data collection, and analysis procedures
+- @sec-results presents the findings organized by research question
+- @sec-discussion discusses implications, limitations, and recommendations for future research
+
+Alternatively, with custom text: The [Literature Review](#sec-literature) establishes the theoretical foundation, followed by [Methods](#sec-methods), [Results](#sec-results), and [Discussion](#sec-discussion).

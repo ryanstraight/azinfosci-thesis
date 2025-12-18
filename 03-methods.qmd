@@ -1,76 +1,231 @@
----
-title: "Methods"
----
+# Methods {#sec-methods}
 
 ## Introduction
 
-This chapter describes the research methodology used in this study. [Brief overview of approach].
+This chapter describes the research methodology used in this study, including the research design, participants, data collection procedures, and analytical approach.
+
+::: {.callout-note}
+## Quarto Feature: Code Blocks
+Quarto supports executable code in R, Python, Julia, and Observable JS. Use chunk options like `#| eval: false` to show code without running it.
+:::
 
 ## Research Design
 
-Describe and justify your research design (e.g., qualitative, quantitative, mixed methods, experimental, case study).
+This study employed a [quantitative/qualitative/mixed methods] research design.
 
-## Participants/Sample
+```{mermaid}
+%%| label: fig-design
+%%| fig-cap: "Research Design Overview"
+flowchart TD
+    A[Research Questions] --> B{Design Selection}
+    B --> C[Quantitative]
+    B --> D[Qualitative]
+    B --> E[Mixed Methods]
+    C --> F[Survey Design]
+    D --> G[Interview Protocol]
+    E --> H[Sequential Explanatory]
+    F --> I[Data Collection]
+    G --> I
+    H --> I
+    I --> J[Analysis]
+    J --> K[Findings]
+```
 
-### Population
+### Justification
 
-Describe the target population for your study.
+The [chosen design] was selected because:
 
-### Sampling Strategy
+1. It aligns with the research questions (see @sec-introduction)
+2. It is appropriate for the phenomenon under study
+3. It addresses limitations of prior approaches
 
-Explain how participants were selected or how data sources were identified.
+## Participants
 
-### Sample Size
+### Population and Sample
 
-Report the sample size and provide justification.
+The target population for this study was [description]. A sample of *N* = 150 participants was recruited using [sampling strategy].
+
+::: {.callout-tip}
+## Quarto Feature: Math Equations
+Use LaTeX syntax for equations. Inline: `$equation$`. Display: `$$equation$$`
+:::
+
+Sample size was determined using power analysis:
+
+$$
+n = \frac{Z^2 \cdot p(1-p)}{e^2}
+$$ {#eq-sample-size}
+
+Where:
+
+- $Z$ = Z-score for desired confidence level (1.96 for 95%)
+- $p$ = estimated proportion (0.5 for maximum variability)
+- $e$ = margin of error (0.08)
+
+Using @eq-sample-size, the minimum required sample size was calculated as 150 participants.
 
 ### Demographics
 
-If applicable, describe participant demographics.
+Participant demographics are summarized in @tbl-demographics.
+
+| Characteristic | Category | n | % |
+|----------------|----------|---|---|
+| Gender | Female | 82 | 54.7 |
+| | Male | 65 | 43.3 |
+| | Non-binary | 3 | 2.0 |
+| Age | 18-24 | 45 | 30.0 |
+| | 25-34 | 68 | 45.3 |
+| | 35-44 | 25 | 16.7 |
+| | 45+ | 12 | 8.0 |
+| Education | Bachelor's | 52 | 34.7 |
+| | Master's | 78 | 52.0 |
+| | Doctoral | 20 | 13.3 |
+
+: Participant Demographics (*N* = 150) {#tbl-demographics}
 
 ## Data Collection
 
 ### Instruments
 
-Describe the instruments or tools used to collect data (surveys, interview protocols, etc.).
+Data were collected using the following instruments:
+
+```{r}
+#| label: tbl-instruments
+#| tbl-cap: "Data Collection Instruments"
+#| echo: fenced
+
+# Demonstrating code that creates a table
+instruments <- data.frame(
+  Instrument = c("Survey Scale A", "Survey Scale B", "Interview Protocol"),
+  Items = c(12, 8, 15),
+  Reliability = c("α = .89", "α = .92", "N/A"),
+  Source = c("Author (Year)", "Author (Year)", "Developed for study")
+)
+
+knitr::kable(instruments)
+```
 
 ### Procedures
 
-Detail the step-by-step procedures for data collection.
+The data collection followed this timeline:
 
-### Timeline
-
-If relevant, describe the timeline for data collection.
+```{mermaid}
+%%| label: fig-timeline
+%%| fig-cap: "Data Collection Timeline"
+gantt
+    title Data Collection Phases
+    dateFormat  YYYY-MM-DD
+    section Preparation
+    IRB Approval           :done, 2024-01-01, 30d
+    Pilot Testing          :done, 2024-02-01, 14d
+    section Collection
+    Survey Distribution    :active, 2024-02-15, 45d
+    Interviews             :2024-03-01, 30d
+    section Analysis
+    Data Cleaning          :2024-04-01, 14d
+    Analysis               :2024-04-15, 30d
+```
 
 ## Data Analysis
 
-Describe your analytical approach:
+### Quantitative Analysis
+
+Quantitative data were analyzed using R [@rcoreteam2024]. The analysis included:
 
 ```{r}
-#| label: example-analysis
+#| label: analysis-example
+#| echo: true
 #| eval: false
+#| code-fold: true
+#| code-summary: "Show analysis code"
 
-# Example R code for analysis
+# Load required packages
 library(tidyverse)
+library(psych)
+library(lavaan)
 
-data <- read_csv("data/raw/dataset.csv")
-
-results <- data |>
-  group_by(category) |>
-  summarize(
-    mean = mean(value, na.rm = TRUE),
-    sd = sd(value, na.rm = TRUE)
+# Import and clean data
+data <- read_csv("data/processed/survey_clean.csv") |>
+  filter(!is.na(outcome_variable)) |>
+  mutate(
+    group = factor(group, levels = c("control", "treatment")),
+    score_centered = scale(score, center = TRUE, scale = FALSE)
   )
+
+# Descriptive statistics
+data |>
+  group_by(group) |>
+  summarize(
+    n = n(),
+    M = mean(outcome, na.rm = TRUE),
+    SD = sd(outcome, na.rm = TRUE),
+    SE = SD / sqrt(n)
+  )
+
+# Inferential statistics
+model <- lm(outcome ~ predictor1 + predictor2 + group, data = data)
+summary(model)
+```
+
+### Statistical Tests
+
+The following analyses were conducted:
+
+1. **Descriptive Statistics**: Means, standard deviations, frequencies
+2. **Correlation Analysis**: Pearson's *r* for continuous variables
+3. **Regression Analysis**: Multiple linear regression
+
+The regression model is specified as:
+
+$$
+Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \beta_3 X_{3i} + \epsilon_i
+$$ {#eq-regression}
+
+Where $\epsilon_i \sim N(0, \sigma^2)$.
+
+### Qualitative Analysis
+
+Qualitative data from interviews were analyzed using thematic analysis [@braun2006]:
+
+```{mermaid}
+%%| label: fig-thematic
+%%| fig-cap: "Thematic Analysis Process"
+flowchart LR
+    A[1. Familiarization] --> B[2. Initial Coding]
+    B --> C[3. Theme Generation]
+    C --> D[4. Theme Review]
+    D --> E[5. Theme Definition]
+    E --> F[6. Write-up]
 ```
 
 ## Ethical Considerations
 
-Describe how ethical issues were addressed, including IRB approval if applicable.
+This study was approved by the University of Arizona Institutional Review Board (Protocol #[number]). Key ethical considerations included:
+
+- **Informed Consent**: All participants provided written consent
+- **Confidentiality**: Data were de-identified and stored securely
+- **Voluntary Participation**: Participants could withdraw at any time
+
+::: {.callout-warning}
+## IRB Compliance
+Always ensure your research complies with IRB requirements. Include your protocol number and approval date in this section.
+:::
 
 ## Validity and Reliability
 
-Discuss measures taken to ensure the quality of your research.
+### Quantitative Measures
+
+- **Internal Consistency**: Cronbach's alpha (α > .70 acceptable)
+- **Construct Validity**: Confirmatory factor analysis
+- **Content Validity**: Expert review of instruments
+
+### Qualitative Trustworthiness
+
+- **Credibility**: Member checking, triangulation
+- **Transferability**: Thick description
+- **Dependability**: Audit trail
+- **Confirmability**: Reflexivity journaling
 
 ## Chapter Summary
 
-Summarize the methodological approach and transition to results.
+This chapter described a [design type] methodology to address the research questions. Data were collected from *N* = 150 participants using [instruments] and analyzed using [analytical approaches]. The next chapter presents the results of these analyses.

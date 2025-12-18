@@ -1,3 +1,6 @@
+project:
+  output-dir: _output/pdf
+
 book:
   chapters:
     - index.qmd
@@ -11,3 +14,29 @@ book:
     - 05-discussion.qmd
     - appendix-a.qmd
     - references.qmd
+
+format:
+  pdf:
+    documentclass: report
+    papersize: letter
+    geometry:
+      - margin=1in
+    mainfont: "Times New Roman"
+    fontsize: 12pt
+    linestretch: 2
+    toc: false
+    lof: false
+    lot: false
+    number-sections: true
+    titlepage: false
+    title-block-style: none
+    colorlinks: true
+    linkcolor: black
+    urlcolor: blue
+    citecolor: black
+    include-in-header:
+      - _resources/header.tex
+    template-partials:
+      - _resources/before-body.tex
+    filters:
+      - _resources/draft-watermark.lua

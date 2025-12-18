@@ -1,71 +1,242 @@
----
-title: "Results"
----
+# Results {#sec-results}
 
 ## Introduction
 
-This chapter presents the findings of the study. Results are organized by [research question / theme / analysis type].
+This chapter presents the findings of the study organized by research question. Results include descriptive statistics, inferential analyses, and qualitative themes.
+
+::: {.callout-note}
+## Quarto Feature: Cross-References
+Reference figures with `@fig-label`, tables with `@tbl-label`, equations with `@eq-label`, and sections with `@sec-label`.
+:::
+
+## Data Screening and Cleaning
+
+Prior to analysis, data were screened for missing values, outliers, and assumption violations.
+
+```{r}
+#| label: fig-missing
+#| fig-cap: "Missing Data Pattern"
+#| echo: false
+#| eval: true
+#| fig-width: 8
+#| fig-height: 4
+
+# Simulated missing data visualization
+set.seed(42)
+library(ggplot2)
+
+missing_data <- data.frame(
+  Variable = rep(c("Var1", "Var2", "Var3", "Var4", "Var5"), each = 2),
+  Status = rep(c("Complete", "Missing"), 5),
+  Percent = c(95, 5, 92, 8, 98, 2, 88, 12, 97, 3)
+)
+
+ggplot(missing_data, aes(x = Variable, y = Percent, fill = Status)) +
+  geom_bar(stat = "identity") +
+  scale_fill_manual(values = c("Complete" = "#0C234B", "Missing" = "#AB0520")) +
+  labs(x = "Variable", y = "Percentage", fill = "Status") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+As shown in @fig-missing, missing data ranged from 2% to 12% across variables.
 
 ## Descriptive Statistics
 
-Present an overview of your data.
+@tbl-descriptives presents descriptive statistics for all key variables.
 
 ```{r}
 #| label: tbl-descriptives
 #| tbl-cap: "Descriptive Statistics for Key Variables"
-#| eval: false
-
-# Example table
-library(knitr)
+#| echo: false
+#| eval: true
 
 descriptives <- data.frame(
-  Variable = c("Variable 1", "Variable 2", "Variable 3"),
-  M = c(3.45, 4.12, 2.89),
-  SD = c(0.82, 0.95, 1.03),
-  N = c(150, 150, 148)
+  Variable = c("Information Literacy", "Self-Efficacy", "Task Performance",
+               "Satisfaction", "Engagement"),
+  n = c(148, 150, 145, 150, 147),
+  M = c(3.82, 4.15, 3.67, 4.02, 3.91),
+  SD = c(0.74, 0.68, 0.89, 0.71, 0.82),
+  Min = c(1.50, 2.00, 1.25, 2.00, 1.75),
+  Max = c(5.00, 5.00, 5.00, 5.00, 5.00),
+  Skew = c(-0.23, -0.45, 0.12, -0.31, -0.18),
+  Kurt = c(-0.15, 0.22, -0.34, 0.08, -0.21)
 )
 
-kable(descriptives, digits = 2)
+knitr::kable(descriptives, digits = 2, align = c("l", rep("c", 7)))
 ```
 
 ## Research Question 1
 
-Present findings related to your first research question.
+**RQ1**: What is the relationship between [Variable A] and [Variable B]?
 
-### [Analysis/Finding]
+### Correlation Analysis
 
-Describe specific results with supporting evidence.
+::: {.panel-tabset}
+## Correlation Matrix
 
 ```{r}
-#| label: fig-results1
-#| fig-cap: "Results for Research Question 1"
-#| eval: false
+#| label: fig-correlation
+#| fig-cap: "Correlation Matrix of Key Variables"
+#| echo: false
+#| eval: true
+#| fig-width: 7
+#| fig-height: 6
 
-library(ggplot2)
+# Create correlation matrix visualization
+set.seed(123)
+cor_matrix <- matrix(c(
+  1.00, 0.45, 0.38, 0.52, 0.41,
+  0.45, 1.00, 0.55, 0.48, 0.62,
+  0.38, 0.55, 1.00, 0.43, 0.51,
+  0.52, 0.48, 0.43, 1.00, 0.47,
+  0.41, 0.62, 0.51, 0.47, 1.00
+), nrow = 5)
 
-# Example visualization
-ggplot(data, aes(x = group, y = outcome)) +
-  geom_boxplot() +
-  labs(x = "Group", y = "Outcome Measure") +
-  theme_minimal()
+colnames(cor_matrix) <- rownames(cor_matrix) <-
+  c("Info Lit", "Self-Eff", "Task Perf", "Satisf", "Engage")
+
+# Simple heatmap
+cor_df <- as.data.frame(as.table(cor_matrix))
+names(cor_df) <- c("Var1", "Var2", "Correlation")
+
+ggplot(cor_df, aes(Var1, Var2, fill = Correlation)) +
+  geom_tile() +
+  geom_text(aes(label = round(Correlation, 2)), color = "white", size = 4) +
+  scale_fill_gradient2(low = "#AB0520", mid = "white", high = "#0C234B",
+                       midpoint = 0.5, limits = c(0, 1)) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(x = "", y = "")
 ```
+
+## Interpretation
+
+All correlations were positive and statistically significant (*p* < .01). The strongest correlation was between Self-Efficacy and Engagement (*r* = .62), suggesting that students with higher self-efficacy also reported greater engagement.
+
+## Statistical Output
+
+| Variable Pair | *r* | 95% CI | *p* |
+|---------------|-----|--------|-----|
+| Info Lit – Self-Eff | .45 | [.31, .57] | < .001 |
+| Info Lit – Task Perf | .38 | [.23, .51] | < .001 |
+| Self-Eff – Engage | .62 | [.51, .71] | < .001 |
+
+:::
+
+### Regression Analysis
+
+To examine predictive relationships, a multiple regression was conducted with Task Performance as the outcome variable.
+
+```{r}
+#| label: tbl-regression
+#| tbl-cap: "Multiple Regression Predicting Task Performance"
+#| echo: false
+#| eval: true
+
+regression <- data.frame(
+  Predictor = c("(Intercept)", "Information Literacy", "Self-Efficacy",
+                "Engagement", "R²", "F"),
+  B = c("0.52", "0.28", "0.35", "0.19", "", ""),
+  SE = c("0.31", "0.08", "0.09", "0.07", "", ""),
+  β = c("—", ".24", ".32", ".18", "", ""),
+  t = c("1.68", "3.50", "3.89", "2.71", "", ""),
+  p = c(".095", "< .001", "< .001", ".008", ".42", "31.24***")
+)
+
+knitr::kable(regression, align = c("l", rep("c", 5)))
+```
+
+The model explained 42% of the variance in Task Performance, *F*(3, 141) = 31.24, *p* < .001. As shown in @tbl-regression, Self-Efficacy was the strongest predictor (β = .32).
 
 ## Research Question 2
 
-Present findings related to your second research question.
+**RQ2**: How do [participants] perceive [phenomenon]?
 
-### [Analysis/Finding]
+### Qualitative Themes
 
-Describe specific results.
+Analysis of interview data revealed four major themes:
+
+```{mermaid}
+%%| label: fig-themes
+%%| fig-cap: "Qualitative Themes and Subthemes"
+flowchart TD
+    A[Central Phenomenon] --> B[Theme 1: Enablers]
+    A --> C[Theme 2: Barriers]
+    A --> D[Theme 3: Strategies]
+    A --> E[Theme 4: Outcomes]
+    B --> B1[Subtheme 1.1]
+    B --> B2[Subtheme 1.2]
+    C --> C1[Subtheme 2.1]
+    C --> C2[Subtheme 2.2]
+    D --> D1[Subtheme 3.1]
+    D --> D2[Subtheme 3.2]
+    E --> E1[Subtheme 4.1]
+    E --> E2[Subtheme 4.2]
+```
+
+#### Theme 1: [Theme Name]
+
+Participants consistently described [theme]. As one participant noted:
+
+> "Direct quote from participant that illustrates the theme clearly and compellingly" (Participant 7, Interview).
+
+This theme appeared across 85% of interviews (*n* = 17/20).
+
+#### Theme 2: [Theme Name]
+
+The second theme captured [description]. Representative quotes included:
+
+> "Another illustrative quote from a different participant" (Participant 12, Interview).
 
 ## Research Question 3
 
-Present findings related to your third research question.
+**RQ3**: To what extent does [intervention] affect [outcome]?
 
-## Additional Findings
+### Group Comparisons
 
-Report any unexpected or additional findings.
+```{r}
+#| label: fig-groups
+#| fig-cap: "Outcome Scores by Group"
+#| echo: false
+#| eval: true
+#| fig-width: 8
+#| fig-height: 5
+
+set.seed(456)
+group_data <- data.frame(
+  Group = rep(c("Control", "Treatment"), each = 75),
+  Score = c(rnorm(75, mean = 3.2, sd = 0.8), rnorm(75, mean = 3.9, sd = 0.7))
+)
+
+ggplot(group_data, aes(x = Group, y = Score, fill = Group)) +
+  geom_boxplot(alpha = 0.7) +
+  geom_jitter(width = 0.2, alpha = 0.3) +
+  scale_fill_manual(values = c("Control" = "#8B0015", "Treatment" = "#0C234B")) +
+  labs(x = "Group", y = "Outcome Score") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+As illustrated in @fig-groups, the treatment group (*M* = 3.91, *SD* = 0.71) scored significantly higher than the control group (*M* = 3.18, *SD* = 0.82), *t*(148) = 5.89, *p* < .001, *d* = 0.96.
+
+::: {.callout-important}
+## Effect Size
+Cohen's *d* = 0.96 represents a large effect, indicating a practically significant difference between groups.
+:::
+
+## Summary of Findings
+
+@tbl-summary presents a summary of findings by research question.
+
+| RQ | Key Finding | Support |
+|----|-------------|---------|
+| RQ1 | Positive correlations among all variables | Strong |
+| RQ2 | Four themes emerged from qualitative data | Strong |
+| RQ3 | Treatment group outperformed control | Strong |
+
+: Summary of Research Findings {#tbl-summary}
 
 ## Chapter Summary
 
-Summarize the key results and transition to the discussion chapter.
+This chapter presented findings addressing all three research questions. Quantitative analyses revealed [key finding 1] and [key finding 2]. Qualitative analyses identified [themes]. These findings are discussed in relation to theory and prior research in @sec-discussion.

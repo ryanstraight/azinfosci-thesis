@@ -1,53 +1,219 @@
----
-title: "Discussion and Conclusions"
----
+# Discussion and Conclusions {#sec-discussion}
+
+```{r}
+#| label: setup
+#| include: false
+
+# Setup for inline R code demonstrations
+n_participants <- 150
+mean_score <- 3.82
+sd_score <- 0.74
+effect_size <- 0.96
+p_value <- 0.001
+```
+
+```{r}
+#| label: python-note
+#| include: false
+
+# NOTE: Quarto supports inline Python code via reticulate
+# Example Python chunk (commented out - uncomment if you have Python configured):
+#
+# ```{python}
+# #| label: python-setup
+# #| include: false
+# confidence_level = 95
+# sample_size = 150
+# power = 0.80
+# ```
+#
+# Then use `{python} confidence_level` inline
+```
+
 ## Introduction
 
-This chapter discusses the findings presented in Chapter 4, situates them within the existing literature, and presents conclusions and recommendations.
+This chapter discusses the findings presented in @sec-results and situates them within the existing literature. This thesis, titled "{{< meta book.title >}}" by {{< meta thesis.author >}}, examined [research focus] as part of the {{< meta thesis.degree >}} program in {{< meta thesis.field >}} at {{< meta thesis.university >}}.
+
+::: {.callout-note}
+## Quarto Feature: YAML Metadata References
+Use `{{</* meta field.subfield */>}}` to reference values from `_quarto.yml`. This ensures consistency and makes updates easier.
+:::
 
 ## Summary of Findings
 
-Briefly summarize the key findings from your study.
+This study included *N* = `{r} n_participants` participants. The mean score on the primary outcome was *M* = `{r} round(mean_score, 2)` (*SD* = `{r} round(sd_score, 2)`).
+
+::: {.callout-tip}
+## Quarto Feature: Inline R Code
+
+::: {.content-visible when-format="html"}
+Use <code>&#96;{r} expression&#96;</code> for inline R calculations. For example, the sample size doubled would be `{r} n_participants * 2`.
+:::
+
+::: {.content-visible when-format="pdf"}
+Use `\texttt{\textasciigrave\{r\} expression\textasciigrave}`{=latex} for inline R calculations. For example, the sample size doubled would be `{r} n_participants * 2`.
+:::
+
+::: {.content-visible when-format="docx"}
+Use backtick-{r} expression-backtick for inline R calculations. For example, the sample size doubled would be `{r} n_participants * 2`.
+:::
+:::
+
+::: {.callout-tip}
+## Quarto Feature: Inline Python Code
+
+::: {.content-visible when-format="html"}
+Use <code>&#96;{python} expression&#96;</code> for inline Python calculations.
+:::
+
+::: {.content-visible when-format="pdf"}
+Use `\texttt{\textasciigrave\{python\} expression\textasciigrave}`{=latex} for inline Python calculations.
+:::
+
+::: {.content-visible when-format="docx"}
+Use backtick-{python} expression-backtick for inline Python calculations.
+:::
+
+**Requirements**: Python installation, `reticulate` R package, and a Python code block with `#| eval: true` to define variables first.
+:::
 
 ## Discussion of Results
 
+### Citation Formats Demonstration
+
+Quarto supports multiple citation formats via Pandoc:
+
+::: {.callout-note}
+## Quarto Feature: Citation Styles
+
+| Format | Syntax | Output |
+|--------|--------|--------|
+| Narrative | `@bandura1977` | @bandura1977 |
+| Parenthetical | `[@davis1989]` | [@davis1989] |
+| Year only | `[-@cohen1988]` | [-@cohen1988] |
+| With page | `[@creswell2018, pp. 45-52]` | [@creswell2018, pp. 45-52] |
+| Multiple | `[@braun2006; @merriam2015]` | [@braun2006; @merriam2015] |
+| With prefix | `[see @lincoln1985]` | [see @lincoln1985] |
+| With suffix | `[@saldana2021, Chapter 3]` | [@saldana2021, Chapter 3] |
+:::
+
 ### Research Question 1
 
-Interpret your findings for RQ1. How do they relate to existing literature? What do they mean?
+The findings for RQ1 align with @bandura1977's self-efficacy theory. As Bandura demonstrated, self-efficacy beliefs influence behavior through multiple pathways [-@bandura1977]. This is consistent with @davis1989's Technology Acceptance Model, which identifies perceived usefulness and perceived ease of use as key determinants of technology adoption [@davis1989, pp. 320-325].
+
+Multiple scholars have extended these foundational theories [@venkatesh2003; @davis1989]. The unified theory proposed by @venkatesh2003 integrates multiple perspectives [see also @davis1989 for the original TAM framework].
 
 ### Research Question 2
 
-Interpret your findings for RQ2. Were there any surprises? How do results compare to prior studies?
+The qualitative findings support @merriam2015's framework for qualitative inquiry. Following @braun2006's thematic analysis procedures, four themes emerged from the data. This analytical approach aligns with recommendations from @saldana2021 regarding coding practices.
+
+Trustworthiness was established following @lincoln1985's criteria. As Lincoln and Guba [-@lincoln1985] articulated, credibility, transferability, dependability, and confirmability are essential for rigorous qualitative research.
 
 ### Research Question 3
 
-Interpret your findings for RQ3.
+The effect size (*d* = `{r} round(effect_size, 2)`) exceeds @cohen1988's threshold for a large effect (*d* > 0.80). Following guidelines from @creswell2018, we interpret this as a practically significant finding [see @cohen1988, pp. 25-27 for effect size conventions].
+
+## LaTeX Demonstrations
+
+### Inline LaTeX
+
+Quarto supports inline LaTeX for mathematical notation: The correlation coefficient $r = .62$ indicates a strong positive relationship. The regression equation $\hat{Y} = \beta_0 + \beta_1X$ predicts the outcome variable.
+
+Greek letters render properly: The significance level was $\alpha = .05$, and the effect size was $\eta^2 = .15$. Population parameters ($\mu$, $\sigma$) are estimated from sample statistics ($\bar{x}$, $s$).
+
+### Display Equations
+
+The general linear model can be expressed as:
+
+$$
+Y_{ij} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \epsilon_{ij}
+$$ {#eq-glm}
+
+Where:
+
+- $Y_{ij}$ is the observed value
+- $\mu$ is the grand mean
+- $\alpha_i$ is the effect of factor A
+- $\beta_j$ is the effect of factor B
+- $(\alpha\beta)_{ij}$ is the interaction effect
+- $\epsilon_{ij} \sim N(0, \sigma^2)$ is the error term
+
+The coefficient of determination is calculated as:
+
+$$
+R^2 = 1 - \frac{SS_{res}}{SS_{tot}} = 1 - \frac{\sum_{i}(y_i - \hat{y}_i)^2}{\sum_{i}(y_i - \bar{y})^2}
+$$ {#eq-rsquared}
+
+### LaTeX Raw Blocks
+
+For complex LaTeX that needs precise control:
+
+```{=latex}
+\begin{equation}
+\mathbf{X} = \begin{pmatrix}
+1 & x_{11} & x_{12} \\
+1 & x_{21} & x_{22} \\
+\vdots & \vdots & \vdots \\
+1 & x_{n1} & x_{n2}
+\end{pmatrix}
+\end{equation}
+```
+
+::: {.callout-note}
+## Quarto Feature: Raw LaTeX Blocks
+Use `` ```{=latex} `` for LaTeX code that should only appear in PDF output. This is useful for complex equations or LaTeX-specific formatting.
+:::
 
 ## Implications
 
 ### Theoretical Implications
 
-Discuss how your findings contribute to theory in your field.
+These findings extend @bandura1977's self-efficacy theory to [new context]. The observed relationship between constructs (see @eq-glm) supports the theoretical model proposed in @sec-literature.
 
 ### Practical Implications
 
-Discuss the practical applications of your research. Who can use these findings and how?
+Practitioners should note that the effect size (*d* = `{r} effect_size`) suggests meaningful real-world impact. Following @creswell2018's recommendations for translating research to practice, we suggest:
+
+1. **Recommendation 1**: Based on Theme 1 findings
+2. **Recommendation 2**: Based on quantitative results
+3. **Recommendation 3**: Integrating both data sources
 
 ## Limitations
 
-Acknowledge the limitations of your study honestly. Consider:
+::: {.callout-warning}
+## Study Limitations
+All studies have limitations. Present them honestly and discuss how they might affect interpretation of results.
+:::
 
-- Methodological limitations
-- Sample limitations
-- Measurement limitations
-- Generalizability
+This study has several limitations:
+
+1. **Sample limitations**: The sample of *N* = `{r} n_participants` was drawn from a single institution
+2. **Measurement limitations**: Self-report measures may be subject to bias
+3. **Design limitations**: The cross-sectional design limits causal inference
+
+Despite these limitations, the findings contribute to [field] by [specific contribution].
 
 ## Recommendations for Future Research
 
-Based on your findings and limitations, what should future researchers explore?
+Future research should address the limitations identified above. Specifically:
+
+- Replicate with larger, more diverse samples
+- Employ longitudinal designs to examine causality
+- Use behavioral measures to supplement self-reports
 
 ## Conclusions
 
-Provide final conclusions that address your research questions and the significance of your work.
+::: {.callout-important}
+## Key Takeaways
+Your conclusion should directly address your research questions and highlight the most important contributions of your work.
+:::
 
-This study investigated [research focus]. The findings indicate that [key conclusions]. These results contribute to [field/discipline] by [specific contribution]. Despite limitations, this research provides [value/insight] that can inform [practice/theory/policy].
+This study investigated [research focus] using a [methodology] approach. The findings indicate that:
+
+1. [Key conclusion 1 with supporting evidence]
+2. [Key conclusion 2 with supporting evidence]
+3. [Key conclusion 3 with supporting evidence]
+
+These results contribute to the {{< meta thesis.field >}} literature by [specific contribution]. Despite limitations, this {{< meta thesis.degree >}} thesis provides valuable insights that can inform both theory and practice in [domain].
+
+As @creswell2018 emphasized, rigorous research design and transparent reporting are essential for advancing knowledge. This thesis, supervised by {{< meta thesis.chair >}}, has endeavored to meet these standards while contributing to our understanding of [topic].

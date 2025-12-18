@@ -1,3 +1,6 @@
+project:
+  output-dir: _output/html
+
 book:
   chapters:
     - index.qmd
@@ -10,3 +13,12 @@ book:
     - 05-discussion.qmd
     - appendix-a.qmd
     - references.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - _resources/infosci-thesis.scss
+    toc: true
+    toc-depth: 3
+    number-sections: true

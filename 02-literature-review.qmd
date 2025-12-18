@@ -1,51 +1,150 @@
----
-title: "Literature Review"
----
+# Literature Review {#sec-literature}
 
 ## Introduction
 
-This chapter reviews the existing literature relevant to [your topic]. The review is organized around [key themes/concepts].
+This chapter reviews the existing literature relevant to [your topic]. The review is organized thematically, synthesizing research across [key areas].
+
+::: {.callout-note}
+## Quarto Feature: Citations
+Use `@citekey` for in-text citations or `[@citekey]` for parenthetical citations. Multiple citations: `[@cite1; @cite2]`. See `references.bib` for entries.
+:::
 
 ## Theoretical Framework
 
-Describe the theoretical foundation for your research. What theories or frameworks guide your study?
+Describe the theoretical foundation for your research.
 
-### [Theory/Framework Name]
+### [Theory Name]
 
-Explain the theory and its relevance to your research.
+The theoretical framework guiding this study draws from [Theory Name], originally proposed by @example2024. This framework posits that:
 
-## [Theme 1]
+> "Quote the key theoretical proposition here. Block quotes are useful for presenting exact wording from seminal works that are central to your theoretical foundation" [@example2024, p. 45].
+
+The following diagram illustrates the key constructs and their relationships:
+
+```{mermaid}
+%%| label: fig-theory
+%%| fig-cap: "Theoretical Framework: Key Constructs and Relationships"
+flowchart TB
+    A[Construct A] --> B[Construct B]
+    A --> C[Construct C]
+    B --> D[Outcome Variable]
+    C --> D
+    E[Moderating Variable] -.-> B
+    E -.-> C
+```
+
+[This is a margin note.]{.aside} Margin notes are useful for supplementary information that supports the main text without interrupting flow.
+
+## Theme 1: [Topic Area]
 
 Review literature related to your first major theme.
 
-### [Subtopic 1.1]
+### Historical Context
 
-Discuss specific studies and findings [@example2024].
+Early research in this area focused on [foundational concepts]. As @example2024 demonstrated, initial studies established that [key finding].
 
-### [Subtopic 1.2]
+### Contemporary Perspectives
 
-Continue reviewing relevant literature.
+More recent scholarship has expanded our understanding. @example2024 conducted a comprehensive review finding that:
 
-## [Theme 2]
+- Finding 1 with supporting evidence
+- Finding 2 with statistical results (*n* = 500, *p* < .001)
+- Finding 3 with qualitative insights
+
+### Methodological Approaches
+
+Researchers have employed various methodologies to study this phenomenon:
+
+| Methodology | Studies | Key Findings |
+|-------------|---------|--------------|
+| Survey research | @example2024 | Quantified prevalence and correlates |
+| Case studies | @example2024 | Rich contextual understanding |
+| Mixed methods | @example2024 | Triangulated findings |
+| Experimental | @example2024 | Causal relationships |
+
+: Summary of methodological approaches in the literature {#tbl-methods-lit}
+
+## Theme 2: [Topic Area]
 
 Review literature related to your second major theme.
 
-### [Subtopic 2.1]
+### Concept Mapping
 
-Discuss specific studies and findings.
+The relationships between key concepts in this literature can be visualized as follows:
 
-### [Subtopic 2.2]
+```{mermaid}
+%%| label: fig-concepts
+%%| fig-cap: "Concept Map: Relationships in the Literature"
+mindmap
+  root((Central Concept))
+    Theme 1
+      Subtopic A
+      Subtopic B
+    Theme 2
+      Subtopic C
+      Subtopic D
+    Theme 3
+      Subtopic E
+      Subtopic F
+```
 
-Continue reviewing relevant literature.
+### Key Debates
 
-## [Theme 3]
+The literature reveals several ongoing debates:
+
+1. **Debate 1**: Some scholars argue [position A] [@example2024], while others contend [position B] [@example2024].
+
+2. **Debate 2**: The role of [factor] remains contested, with evidence supporting both [interpretation 1] and [interpretation 2].
+
+::: {.callout-caution}
+## Conflicting Findings
+When presenting conflicting findings, be balanced and analytical. Avoid simply listing studies—synthesize and evaluate the evidence.
+:::
+
+## Theme 3: [Topic Area]
 
 Review literature related to your third major theme.
 
+### Emerging Trends
+
+Recent developments in the field include:
+
+- **Trend 1**: Increasing focus on [emerging area]
+- **Trend 2**: Integration of [new methodology or technology]
+- **Trend 3**: Expansion to [new populations or contexts]
+
 ## Synthesis and Gap Analysis
 
-Synthesize the literature reviewed. What are the key takeaways? Where are the gaps that your research addresses?
+Synthesize the literature reviewed and identify gaps:
+
+```{mermaid}
+%%| label: fig-gaps
+%%| fig-cap: "Literature Gaps Addressed by This Study"
+flowchart LR
+    subgraph Known["What We Know"]
+        K1[Finding 1]
+        K2[Finding 2]
+        K3[Finding 3]
+    end
+    subgraph Unknown["Gaps in Knowledge"]
+        G1[Gap 1]
+        G2[Gap 2]
+        G3[Gap 3]
+    end
+    subgraph Study["This Study Addresses"]
+        S1[Research Question 1]
+        S2[Research Question 2]
+    end
+    Known --> Unknown
+    Unknown --> Study
+```
+
+The literature reveals several gaps that this study addresses:
+
+1. **Gap 1**: Limited research on [specific context or population]
+2. **Gap 2**: Lack of [methodological approach] in studying [phenomenon]
+3. **Gap 3**: Need for [type of analysis or perspective]
 
 ## Chapter Summary
 
-Summarize the main points from the literature review and transition to your methodology.
+This chapter reviewed literature across three major themes: [Theme 1], [Theme 2], and [Theme 3]. The synthesis reveals that while substantial progress has been made in understanding [topic], significant gaps remain regarding [specific gaps]. These gaps directly inform the research questions guiding this study, addressed through the methodology described in @sec-methods.

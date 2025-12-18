@@ -1,42 +1,238 @@
-# Appendix A: Supplementary Materials {-}
+# Appendix A: Supplementary Materials {- #sec-appendix-a}
 
-<!--
-  APPENDIX A - SUPPLEMENTARY MATERIALS
+This appendix contains supplementary materials including instruments, additional analyses, and technical documentation.
 
-  Include supporting materials here, such as:
-  - Survey instruments
-  - Interview protocols
-  - IRB approval documentation
-  - Additional tables or figures
-  - Code or technical documentation
-  - Permissions for copyrighted materials
-
-  Add additional appendix files as needed (appendix-b.qmd, etc.)
-  and register them in _quarto.yml
--->
+::: {.callout-note}
+## Quarto Feature: Unnumbered Sections
+Use `{-}` after the heading to create an unnumbered section. Add `#sec-label` for cross-referencing.
+:::
 
 ## Survey Instrument
 
-[Include your survey questions or instrument here]
+### Scale A: Information Literacy Assessment
+
+Please rate your agreement with each statement (1 = Strongly Disagree, 5 = Strongly Agree):
+
+| Item | Statement |
+|------|-----------|
+| IL1 | I can identify when I need information to solve a problem |
+| IL2 | I know how to find reliable sources of information |
+| IL3 | I can evaluate the credibility of information sources |
+| IL4 | I can synthesize information from multiple sources |
+| IL5 | I can use information ethically and legally |
+
+: Information Literacy Scale Items {#tbl-il-scale}
 
 ## Interview Protocol
 
-[Include interview questions or protocol]
+### Semi-Structured Interview Guide
 
-## IRB Approval
+**Opening**: Thank you for participating. This interview will take approximately 45-60 minutes.
 
-[Include IRB approval letter or note the protocol number]
+**Questions**:
 
-## Additional Tables
+1. Can you describe your experience with [phenomenon]?
+   - Probe: What challenges have you encountered?
+   - Probe: What has been most helpful?
+
+2. How has [intervention/context] affected your [outcome]?
+
+3. What recommendations would you offer to others?
+
+**Closing**: Is there anything else you'd like to share?
+
+## IRB Documentation
+
+::: {.content-visible when-format="pdf"}
+This study was approved by the University of Arizona IRB under Protocol #2024-0123.
+
+```{=latex}
+\textit{Note: IRB approval letter is on file with the {{< meta thesis.department >}}.}
+```
+:::
+
+::: {.content-visible when-format="html"}
+This study was approved by the University of Arizona IRB under Protocol #2024-0123.
+
+*Note: IRB approval letter is available upon request.*
+:::
+
+::: {.callout-note}
+## Quarto Feature: Conditional Content
+Use `{.content-visible when-format="pdf"}` or `{.content-visible when-format="html"}` to show format-specific content.
+:::
+
+## Additional Statistical Output
+
+### Full Correlation Matrix
 
 ```{r}
-#| label: tbl-appendix-a1
-#| tbl-cap: "Additional Analysis Results"
-#| eval: false
+#| label: tbl-full-correlation
+#| tbl-cap: "Complete Correlation Matrix with Confidence Intervals"
+#| echo: true
+#| eval: true
+#| code-fold: true
+#| code-summary: "Show R code"
 
-# Additional tables that support your results
+# Generate example correlation data
+set.seed(123)
+n <- 150
+
+# Simulated correlations
+cor_data <- data.frame(
+  Variables = c("1. Info Literacy", "2. Self-Efficacy", "3. Task Performance",
+                "4. Satisfaction", "5. Engagement"),
+  `1` = c("—", ".45***", ".38***", ".52***", ".41***"),
+  `2` = c("", "—", ".55***", ".48***", ".62***"),
+  `3` = c("", "", "—", ".43***", ".51***"),
+  `4` = c("", "", "", "—", ".47***"),
+  `5` = c("", "", "", "", "—"),
+  check.names = FALSE
+)
+
+knitr::kable(cor_data, align = c("l", rep("c", 5)))
+```
+
+*Note.* \*\*\* *p* < .001
+
+### Assumption Testing
+
+#### Normality
+
+```{r}
+#| label: fig-normality
+#| fig-cap: "Distribution of Outcome Variable"
+#| echo: true
+#| eval: true
+#| code-fold: true
+#| fig-width: 8
+#| fig-height: 6
+#| fig-subcap:
+#|   - "Histogram with Density"
+#|   - "Q-Q Plot"
+#| layout-ncol: 2
+
+library(ggplot2)
+set.seed(456)
+
+# Simulated data
+outcome <- rnorm(150, mean = 3.8, sd = 0.75)
+
+# Histogram with density overlay
+ggplot(data.frame(x = outcome), aes(x = x)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 20,
+                 fill = "#0C234B", alpha = 0.7) +
+  geom_density(color = "#AB0520", linewidth = 1) +
+  labs(x = "Outcome Score", y = "Density") +
+  theme_minimal()
+
+# Q-Q Plot
+ggplot(data.frame(x = outcome), aes(sample = x)) +
+  stat_qq() +
+  stat_qq_line(color = "#AB0520") +
+  labs(x = "Theoretical Quantiles", y = "Sample Quantiles") +
+  theme_minimal()
 ```
 
 ## Code Repository
 
-The analysis code for this thesis is available at: [GitHub URL or other repository]
+The complete analysis code for this thesis is available at:
+
+- **GitHub**: `https://github.com/[username]/thesis-analysis`
+- **OSF**: `https://osf.io/[project-id]`
+
+### Key Scripts
+
+| Script | Description |
+|--------|-------------|
+| `scripts/data-processing/01-import.R` | Data import and initial cleaning |
+| `scripts/data-processing/02-clean.R` | Variable transformations |
+| `scripts/analysis/01-descriptives.R` | Descriptive statistics |
+| `scripts/analysis/02-regression.R` | Regression models |
+| `scripts/figures/01-plots.R` | Publication-ready figures |
+
+: Analysis Scripts {#tbl-scripts}
+
+### Example Analysis Code
+
+```{r}
+#| label: example-full-analysis
+#| eval: false
+#| echo: true
+#| code-line-numbers: true
+
+# Example: Complete analysis workflow
+# Author: {{< meta thesis.author >}}
+# Date: {{< meta thesis.year >}}
+
+# Load packages
+library(tidyverse)
+library(psych)
+library(lavaan)
+
+# Import data
+data <- read_csv("data/processed/clean_data.csv")
+
+# Descriptive statistics
+data |>
+  select(outcome, predictor1, predictor2) |>
+  describe() |>
+  as_tibble(rownames = "variable")
+
+# Regression analysis
+model <- lm(outcome ~ predictor1 + predictor2 + group, data = data)
+
+# Model summary
+summary(model)
+
+# Effect sizes
+library(effectsize)
+eta_squared(model)
+```
+
+::: {.callout-tip}
+## Quarto Feature: Code Line Numbers
+Use `#| code-line-numbers: true` to add line numbers to code blocks, making it easier to reference specific lines.
+:::
+
+## Quarto Features Reference
+
+This appendix demonstrates several Quarto features used throughout this thesis:
+
+### Markdown Syntax
+
+- **Bold text**: `**bold**`
+- *Italic text*: `*italic*`
+- ~~Strikethrough~~: `~~strikethrough~~`
+- `Code`: `` `code` ``
+- [Links](https://quarto.org): `[text](url)`
+
+### Cross-References
+
+- Figures: `@fig-label` → @fig-normality
+- Tables: `@tbl-label` → @tbl-scripts
+- Equations: `@eq-label` → See @eq-glm in Discussion
+- Sections: `@sec-label` → @sec-methods
+
+### Special Characters
+
+For LaTeX special characters in text:
+
+- Percent: 95\%
+- Dollar: \$100
+- Ampersand: R \& D
+- Hash: Item \#1
+
+### Including Images
+
+```markdown
+![Caption](assets/my-image.png){#fig-label width=80%}
+```
+
+### Divs and Spans
+
+- Callouts: `::: {.callout-type}` ... `:::`
+- Columns: `::: {.columns}` ... `:::`
+- Custom classes: `[text]{.class}`
+
+For complete documentation, see [Quarto Guide](https://quarto.org/docs/guide/).

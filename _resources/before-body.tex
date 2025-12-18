@@ -1,13 +1,14 @@
 \frontmatter
 
 % === TITLE PAGE ===
+% All values pulled automatically from _quarto.yml
 \thispagestyle{empty}
 \begin{singlespace}
 \begin{center}
 
 \vspace*{0.75in}
 
-YOUR THESIS TITLE
+\MakeUppercase{$title$}
 
 \vspace{0.35in}
 
@@ -15,13 +16,13 @@ by
 
 \vspace{0.35in}
 
-Your Name
+$thesis.author$
 
 \vspace{0.35in}
 
 \rule{2.5in}{0.4pt}
 
-Copyright \copyright\ Your Name 2025
+Copyright \copyright\ $thesis.author$ $thesis.year$
 
 \vspace{\fill}
 
@@ -29,7 +30,7 @@ A Thesis Submitted to the Faculty of the
 
 \vspace{0.25in}
 
-DEPARTMENT OF [YOUR DEPARTMENT]
+\MakeUppercase{$thesis.department$}
 
 \vspace{0.25in}
 
@@ -39,7 +40,7 @@ For the Degree of
 
 \vspace{0.25in}
 
-MASTER OF SCIENCE
+\MakeUppercase{$thesis.degree$}
 
 \vspace{0.25in}
 
@@ -51,7 +52,7 @@ THE UNIVERSITY OF ARIZONA
 
 \vspace{0.35in}
 
-2025
+$thesis.year$
 
 \end{center}
 \end{singlespace}

@@ -1,88 +1,260 @@
-# UA Graduate College Thesis Template
+# University of Arizona Graduate Thesis Template
 
-A Quarto template for University of Arizona graduate theses and dissertations, formatted according to Graduate College requirements.
+[![Quarto](https://img.shields.io/badge/Quarto-%3E%3D1.4-blue?logo=quarto)](https://quarto.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![UA College of Information Science](https://img.shields.io/badge/UA-College%20of%20Information%20Science-AB0520)](https://infosci.arizona.edu/)
+
+A comprehensive [Quarto](https://quarto.org/) template for University of Arizona graduate theses and dissertations, formatted according to Graduate College requirements, customized for the College of Information Science. Write your thesis in plain text Markdown with full support for citations, cross-references, equations, and reproducible analysis.
+
+## Preview
+
+<p align="center">
+  <img src="examples/pdf-title-page.png" alt="Title Page" width="30%">
+  <img src="examples/pdf-chapter.png" alt="Chapter Page" width="30%">
+  <img src="examples/pdf-references.png" alt="References Page" width="30%">
+</p>
+
+*Sample PDF output showing title page, chapter formatting, and references.*
 
 ## Features
 
-- **Triple output formats**: PDF (for submission), DOCX (for committee review), HTML (for portfolio/sharing)
-- **UA Graduate College compliant**: Proper formatting for title page, approval page, front matter, and chapters
-- **APA 7th edition citations**: Pre-configured bibliography with APA style
-- **Profiles for different outputs**: Separate configurations for PDF vs HTML rendering
+### Output Formats
 
-## Installation
+- **PDF** — Graduate College submission format with proper margins, double-spacing, and Times New Roman
+- **HTML** — Interactive web version for portfolios and online sharing
+- **DOCX** — Microsoft Word format for committee review and track changes
 
-To use this template, run the following command:
+### Graduate College Compliance
+
+- Title page with U of A text
+- Approval page (placeholder for signed version)
+- Proper front matter ordering (dedication, acknowledgements, TOC, abstract)
+- Chapter and section numbering
+- APA 7th edition citations and references
+- 1-inch margins, 12pt Times New Roman, double-spaced
+
+### Quarto Features Demonstrated
+
+The template chapters include working examples of:
+
+| Feature | Description |
+|---------|-------------|
+| Cross-references | `@sec-methods`, `@fig-label`, `@tbl-label`, `@eq-label` |
+| Citations | `@citekey`, `[@citekey]`, `[-@citekey]`, `[@key, pp. 1-5]` |
+| Inline R code | Dynamic values computed from your data |
+| YAML metadata | `{{< meta thesis.field >}}` for consistent references |
+| Mermaid diagrams | Flowcharts, Gantt charts, mind maps |
+| LaTeX equations | Inline `$x^2$` and display `$$\sum_{i=1}^n$$` |
+| Callouts | Note, tip, warning, important, caution |
+| Code blocks | Syntax highlighting, folding, line numbers |
+| Tables | Markdown tables and `knitr::kable()` |
+| Conditional content | Format-specific content for PDF vs HTML |
+
+### Draft Mode
+
+- **PDF**: Diagonal "DRAFT" watermark controlled by `thesis.draft: true` in YAML
+- **DOCX**: Watermark built into the reference template
+
+## Quick Start
+
+### Installation
+
 ```bash
-quarto use template uainfosci/azinfosci-thesis
+quarto use template ryanstraight/azinfosci-thesis
 ```
 
-This will create a new directory with all the template files.
-
-## Usage
+This creates a new directory with all template files. Enter the directory name when prompted.
 
 ### Rendering
 
-**For PDF submission:**
 ```bash
+# PDF for Graduate College submission
 quarto render --profile pdf
-```
 
-**For HTML portfolio:**
-```bash
+# HTML for web portfolio
 quarto render --profile html
+
+# DOCX for committee review
+quarto render --profile docx
 ```
 
-**For DOCX committee review:**
-```bash
-quarto render --to docx
+Outputs are saved to separate directories:
+
+- `_output/pdf/Your-Thesis-Title.pdf`
+- `_output/html/index.html`
+- `_output/docx/Your-Thesis-Title.docx`
+
+## Configuration
+
+### Thesis Metadata
+
+Edit `_quarto.yml` to customize your thesis:
+
+```yaml
+book:
+  title: "Your Thesis Title"
+  author:
+    - name: "Your Name"
+
+thesis:
+  author: "Your Name"
+  email: "your.email@arizona.edu"
+  degree: "Master of Science"
+  field: "Information"
+  department: "College of Information Science"
+  university: "The University of Arizona"
+  year: 2025
+  chair: "Committee Chair Name"
+  members:
+    - "Committee Member 1"
+    - "Committee Member 2"
+  draft: true  # Set to false for final submission
 ```
 
-### Customization
+### Draft Watermark
 
-1. **Edit `_quarto.yml`**: Update the thesis metadata (title, author, degree, department, committee members, year)
+**PDF**: Toggle the watermark in `_quarto.yml`:
 
-2. **Edit chapter files**: Replace placeholder content with your actual thesis content
+```yaml
+thesis:
+  draft: true   # Shows watermark
+  draft: false  # Removes watermark for final submission
+```
 
-3. **Add your signed approval page**: Save as `signed-approval.pdf` in the project directory
+**DOCX**: The watermark is in `_resources/docx-reference-template.docx`. To remove:
 
-4. **Update `references.bib`**: Add your bibliography entries
+1. Open in Microsoft Word
+2. **Design** → **Watermark** → **Remove Watermark**
+3. Save the file
+
+### Adding Content
+
+1. Edit the chapter `.qmd` files with your content
+2. Add bibliography entries to `references.bib`
+3. Place images in `assets/`
+4. Place data files in `data/raw/`, `data/processed/`, or `data/analysis/`
+5. Place analysis scripts in `scripts/`
 
 ## File Structure
 
 ```
 azinfosci-thesis/
-├── _quarto.yml           # Main configuration
-├── _quarto-pdf.yml       # PDF-specific chapter list
-├── _quarto-html.yml      # HTML-specific chapter list
-├── index.qmd             # Acknowledgements
-├── dedication.qmd        # Dedication page
-├── toc.qmd               # Table of contents (PDF only)
-├── abstract.qmd          # Abstract
-├── 01-introduction.qmd   # Chapter 1
-├── 02-literature-review.qmd
-├── 03-methods.qmd
-├── 04-results.qmd
-├── 05-discussion.qmd
-├── appendix-a.qmd        # Appendix
-├── references.qmd        # References
-├── before-body.tex       # LaTeX title/approval pages
-├── references.bib        # Bibliography
-├── reference.docx        # DOCX reference template
-└── infosci-thesis.scss   # HTML theme
+├── _quarto.yml              # Main configuration (metadata, bibliography)
+├── _quarto-pdf.yml          # PDF profile settings
+├── _quarto-html.yml         # HTML profile settings
+├── _quarto-docx.yml         # DOCX profile settings
+│
+├── index.qmd                # Acknowledgements
+├── dedication.qmd           # Dedication page
+├── toc.qmd                  # Table of contents (PDF only)
+├── abstract.qmd             # Abstract
+├── 01-introduction.qmd      # Chapter 1: Introduction
+├── 02-literature-review.qmd # Chapter 2: Literature Review
+├── 03-methods.qmd           # Chapter 3: Methods
+├── 04-results.qmd           # Chapter 4: Results
+├── 05-discussion.qmd        # Chapter 5: Discussion
+├── appendix-a.qmd           # Appendix A
+├── references.qmd           # References page
+├── references.bib           # BibTeX bibliography
+│
+├── assets/                  # Your images and figures
+├── examples/                # Sample output screenshots
+├── data/                    # Your data files
+│   ├── raw/                 #   Original, unmodified data
+│   ├── processed/           #   Cleaned/transformed data
+│   └── analysis/            #   Analysis outputs
+├── scripts/                 # Your analysis scripts
+│   ├── data-processing/     #   Data cleaning scripts
+│   ├── analysis/            #   Statistical analysis
+│   └── figures/             #   Figure generation
+│
+├── _resources/              # Template files (generally do not modify)
+│   ├── header.tex           #   LaTeX preamble
+│   ├── before-body.tex      #   Title/approval pages
+│   ├── draft-watermark.lua  #   PDF watermark filter
+│   ├── docx-reference-template.docx
+│   └── infosci-thesis.scss  #   HTML styling
+│
+└── _output/                 # Rendered output (gitignored)
+    ├── pdf/
+    ├── html/
+    └── docx/
 ```
+
+## Cross-References
+
+### Chapter References
+
+```markdown
+# Methods {#sec-methods}
+
+See @sec-introduction for background.
+```
+
+| Syntax | Output |
+|--------|--------|
+| `@sec-methods` | Chapter 3 |
+| `[Methods](#sec-methods)` | Methods (custom text) |
+
+### Figures, Tables, and Equations
+
+```markdown
+See @fig-results for the visualization.
+As shown in @tbl-demographics, ...
+Using @eq-regression, we calculate...
+```
+
+## Citations
+
+Add entries to `references.bib`:
+
+```bibtex
+@article{bandura1977,
+  author = {Bandura, Albert},
+  title = {Self-efficacy: Toward a Unifying Theory of Behavioral Change},
+  journal = {Psychological Review},
+  year = {1977},
+  volume = {84},
+  pages = {191--215}
+}
+```
+
+Use in text:
+
+| Syntax | Output |
+|--------|--------|
+| `@bandura1977` | Bandura (1977) |
+| `[@bandura1977]` | (Bandura, 1977) |
+| `[-@bandura1977]` | (1977) |
+| `[@bandura1977, p. 195]` | (Bandura, 1977, p. 195) |
+| `[@bandura1977; @davis1989]` | (Bandura, 1977; Davis, 1989) |
 
 ## Requirements
 
 - [Quarto](https://quarto.org/) >= 1.4
-- LaTeX distribution (for PDF output) - [TinyTeX](https://yihui.org/tinytex/) recommended
-- R (optional, for code chunks)
+- LaTeX distribution for PDF output
+  - Recommended: [TinyTeX](https://yihui.org/tinytex/) (`quarto install tinytex`)
+  - Or: TeX Live, MiKTeX
+- [R](https://www.r-project.org/) (for code chunks and inline calculations)
+- Times New Roman font (included with most operating systems)
 
-## License
+## Resources
 
-This template is provided by the University of Arizona College of Information Science for use by graduate students.
+- [UA Graduate College Thesis Manual](https://grad.arizona.edu/gsas/dissertations-theses)
+- [Quarto Books Documentation](https://quarto.org/docs/books/)
+- [Quarto Cross-References](https://quarto.org/docs/books/book-crossrefs.html)
+- [Quarto Citations](https://quarto.org/docs/authoring/citations.html)
 
 ## Support
 
-For questions about Graduate College formatting requirements, consult the [UA Graduate College Manual](https://grad.arizona.edu/gsas/dissertations-theses).
+For Graduate College formatting questions, consult the [U of A Graduate College](https://grad.arizona.edu/gsas/dissertations-theses).
 
-For technical issues with this template, please open an issue on the GitHub repository.
+For technical issues with this template, please [open an issue](https://github.com/ryanstraight/azinfosci-thesis/issues) on GitHub.
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+*Developed by [Ryan Straight](https://github.com/ryanstraight), Assistant Professor of Cyber Operations in the [University of Arizona College of Information Science](https://infosci.arizona.edu/).*
