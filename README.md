@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![UA College of Information Science](https://img.shields.io/badge/UA-College%20of%20Information%20Science-AB0520)](https://infosci.arizona.edu/)
 
-A comprehensive [Quarto](https://quarto.org/) template for University of Arizona graduate theses and dissertations, formatted according to Graduate College requirements, customized for the College of Information Science. Write your thesis in plain text Markdown with full support for citations, cross-references, equations, and reproducible analysis.
+A comprehensive [Quarto](https://quarto.org/) template for University of Arizona graduate theses, formatted according to Graduate College requirements, customized for the College of Information Science. Write your thesis in plain text Markdown with full support for citations, cross-references, equations, and reproducible analysis.
 
 ## Preview
 
