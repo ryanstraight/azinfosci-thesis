@@ -143,15 +143,22 @@ The complete analysis code for this thesis is available at:
 
 ### Key Scripts
 
+Use R, Python, or Julia scripts organized by function:
+
 | Script | Description |
 |--------|-------------|
 | `scripts/data-processing/01-import.R` | Data import and initial cleaning |
-| `scripts/data-processing/02-clean.R` | Variable transformations |
+| `scripts/data-processing/02-clean.py` | Variable transformations (Python) |
 | `scripts/analysis/01-descriptives.R` | Descriptive statistics |
-| `scripts/analysis/02-regression.R` | Regression models |
+| `scripts/analysis/02-regression.py` | Regression models (Python) |
 | `scripts/figures/01-plots.R` | Publication-ready figures |
 
 : Analysis Scripts {#tbl-scripts}
+
+::: {.callout-tip}
+## Multi-Language Projects
+You can mix R, Python, and Julia in a single Quarto project. Each language's chunks execute independently, or use `reticulate` (R) to share objects between R and Python.
+:::
 
 ### Example Analysis Code
 
@@ -193,6 +200,117 @@ eta_squared(model)
 ::: {.callout-tip}
 ## Quarto Feature: Code Line Numbers
 Use `#| code-line-numbers: true` to add line numbers to code blocks, making it easier to reference specific lines.
+:::
+
+### Python Example
+
+Quarto supports Python code chunks natively. Here's the same analysis workflow in Python:
+
+```{python}
+#| label: example-python-analysis
+#| eval: false
+#| echo: true
+#| code-line-numbers: true
+
+# Example: Complete analysis workflow in Python
+# Author: {{< meta thesis.author >}}
+# Date: {{< meta thesis.year >}}
+
+import pandas as pd
+import numpy as np
+from scipy import stats
+import statsmodels.api as sm
+
+# Import data
+data = pd.read_csv("data/processed/clean_data.csv")
+
+# Descriptive statistics
+print(data[['outcome', 'predictor1', 'predictor2']].describe())
+
+# Correlation matrix
+correlations = data[['outcome', 'predictor1', 'predictor2']].corr()
+print(correlations)
+
+# Regression analysis
+X = data[['predictor1', 'predictor2']]
+X = sm.add_constant(X)
+y = data['outcome']
+
+model = sm.OLS(y, X).fit()
+print(model.summary())
+```
+
+::: {.callout-note}
+## Python Setup
+To use Python in Quarto, ensure Python is installed and configure it in your `_quarto.yml` or use the `reticulate` package for R-Python interoperability.
+:::
+
+### Julia Example
+
+Julia is also supported for high-performance scientific computing:
+
+```{julia}
+#| label: example-julia-analysis
+#| eval: false
+#| echo: true
+
+# Example: Basic analysis in Julia
+using DataFrames, CSV, Statistics, GLM
+
+# Import data
+data = CSV.read("data/processed/clean_data.csv", DataFrame)
+
+# Descriptive statistics
+describe(data[!, [:outcome, :predictor1, :predictor2]])
+
+# Regression analysis
+model = lm(@formula(outcome ~ predictor1 + predictor2), data)
+println(model)
+```
+
+::: {.callout-note}
+## Julia Setup
+To use Julia in Quarto, install Julia and the `IJulia` package. See [Quarto Julia Documentation](https://quarto.org/docs/computations/julia.html).
+:::
+
+### Observable JS Example (Interactive)
+
+Observable JS enables interactive visualizations in HTML output. This example creates an interactive histogram:
+
+::: {.content-visible when-format="html"}
+```{ojs}
+//| label: fig-interactive-histogram
+//| fig-cap: "Interactive Distribution Explorer"
+
+// Sample data (normally distributed)
+data = {
+  const n = 200;
+  return Array.from({length: n}, () => d3.randomNormal(3.8, 0.75)());
+}
+
+// Interactive bin control
+viewof bins = Inputs.range([5, 50], {value: 20, step: 1, label: "Number of bins"})
+
+// Histogram plot
+Plot.plot({
+  height: 300,
+  marks: [
+    Plot.rectY(data, Plot.binX({y: "count"}, {x: d => d, thresholds: bins, fill: "#0C234B"})),
+    Plot.ruleY([0])
+  ],
+  x: {label: "Outcome Score"},
+  y: {label: "Frequency"}
+})
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+*Note: Interactive Observable JS visualizations are available in the HTML version of this document.*
+:::
+
+::: {.callout-tip}
+## Observable JS
+Observable JS works natively in Quarto without additional setup. It's ideal for interactive dashboards and exploratory visualizations in HTML output. See [Quarto OJS Documentation](https://quarto.org/docs/interactive/ojs/).
 :::
 
 ## Quarto Features Reference

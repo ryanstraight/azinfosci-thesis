@@ -13,6 +13,7 @@ book:
     - name: "Your Name"
 
 thesis:
+  document-type: Thesis        # Use "Thesis" or "Dissertation"
   author: "Your Name"          # Use {{< meta thesis.author >}}
   email: "your.email@arizona.edu"
   degree: "Master of Science"
